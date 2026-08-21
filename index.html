@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>茶颜茶语 · 手作奶茶</title>
+  <style>
+    :root {
+      --cream: #FDF6EC;
+      --milk: #FFFDF9;
+      --brown: #5B3A29;
+      --brown-dark: #3E2718;
+      --caramel: #C89B6E;
+      --orange: #E8A87C;
+      --text: #4A3A2E;
+      --muted: #8A7666;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== 导航 ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200, 155, 110, 0.25);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-size: 22px; font-weight: 700; color: var(--brown); }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 15px; color: var(--text); transition: color .2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .burger {
+      display: none; background: none; border: none; cursor: pointer;
+      font-size: 26px; color: var(--brown);
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 560px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff;
+      overflow: hidden;
+    }
+    .hero .bg { position: absolute; inset: 0; }
+    .hero .bg img { object-fit: cover; }
+    .hero .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(rgba(62, 39, 24, 0.55), rgba(62, 39, 24, 0.75));
+    }
+    .hero .inner { position: relative; z-index: 2; padding: 80px 24px; }
+    .hero .tag {
+      display: inline-block; padding: 6px 16px; margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.2); color: #fff;
+      border-radius: 999px; font-size: 13px; letter-spacing: 1px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 { font-size: 52px; letter-spacing: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero p { margin: 20px auto 36px; max-width: 560px; font-size: 17px; opacity: 0.95; }
+    .btn {
+      display: inline-block; padding: 14px 34px; border-radius: 999px;
+      background: var(--orange); color: #fff; font-size: 16px; font-weight: 600;
+      transition: transform .15s, background .2s; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .btn:hover { background: #d98a5a; transform: translateY(-2px); }
+    .btn.ghost {
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,0.85); margin-left: 12px; box-shadow: none;
+    }
+    .btn.ghost:hover { background: rgba(255,255,255,0.15); }
+
+    /* ===== 区块通用 ===== */
+    section { padding: 72px 0; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title h2 { font-size: 34px; color: var(--brown-dark); }
+    .section-title p { color: var(--muted); margin-top: 8px; }
+
+    /* ===== 菜单 ===== */
+    .menu { background: var(--milk); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 6px 24px rgba(91, 58, 41, 0.08);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(91, 58, 41, 0.16); }
+    .card .thumb { height: 200px; overflow: hidden; }
+    .card .body { padding: 20px 22px 24px; text-align: center; }
+    .card h3 { font-size: 20px; color: var(--brown-dark); }
+    .card .desc { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .card .price { margin-top: 12px; font-size: 22px; font-weight: 700; color: var(--orange); }
+    .card .price small { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+    /* ===== 特色 ===== */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .feature { text-align: center; padding: 20px; }
+    .feature .ico { font-size: 44px; }
+    .feature h3 { color: var(--brown-dark); margin: 10px 0 6px; }
+    .feature p { color: var(--muted); font-size: 14px; }
+
+    /* ===== 关于 ===== */
+    .about { background: var(--milk); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .about .photo { border-radius: 18px; overflow: hidden; height: 360px; box-shadow: 0 10px 30px rgba(91,58,41,0.15); }
+    .about h2 { font-size: 30px; color: var(--brown-dark); margin-bottom: 16px; }
+    .about p { color: var(--muted); margin-bottom: 12px; }
+
+    /* ===== 联系 / footer ===== */
+    .contact { text-align: center; }
+    .contact .info { color: var(--muted); margin-top: 12px; }
+    footer {
+      background: var(--brown-dark); color: rgba(255, 255, 255, 0.7);
+      text-align: center; padding: 28px 0; font-size: 14px;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; gap: 0;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--cream); padding: 12px 24px;
+        border-bottom: 1px solid rgba(200, 155, 110, 0.25);
+      }
+      .nav-links.open a { display: block; padding: 12px 0; color: var(--text); }
+      .burger { display: block; }
+      .hero { min-height: 460px; }
+      .hero h1 { font-size: 36px; }
+      .about-inner { grid-template-columns: 1fr; }
+      .btn.ghost { margin-left: 0; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">茶颜茶语<span>·</span>手作奶茶</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">饮品菜单</a></li>
+        <li><a href="#features">我们的特色</a></li>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#contact">门店信息</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="bg"><img src="assets/1541696490-8744a5dc0228.jpg" alt="奶茶" /></div>
+    <div class="overlay"></div>
+    <div class="inner">
+      <span class="tag">每日现煮 · 新鲜茶底</span>
+      <h1>一杯<em>真材实料</em>的奶茶</h1>
+      <p>只用当日现煮茶汤与新鲜牛乳，不添加植脂末。每一杯，都值得你慢慢喝。</p>
+      <a class="btn" href="#menu">看看菜单</a>
+      <a class="btn ghost" href="#contact">到店来找我们</a>
+    </div>
+  </header>
+
+  <!-- 菜单 -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-title">
+        <h2>招牌饮品</h2>
+        <p>人气最高的几款，第一次来不知道点什么，就从这里选</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="thumb"><img src="assets/1577805947697-89e18249d767.jpg" alt="经典珍珠奶茶" /></div>
+          <div class="body">
+            <h3>经典珍珠奶茶</h3>
+            <div class="desc">现熬黑糖珍珠，Q 弹有嚼劲</div>
+            <div class="price">¥16 <small>/ 中杯</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="assets/1556679343-c7306c1976bc.jpg" alt="茉莉奶绿" /></div>
+          <div class="body">
+            <h3>茉莉奶绿</h3>
+            <div class="desc">茉莉绿茶底，清香不腻</div>
+            <div class="price">¥14 <small>/ 中杯</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="assets/1544145945-f90425340c7e.jpg" alt="杨枝甘露" /></div>
+          <div class="body">
+            <h3>杨枝甘露</h3>
+            <div class="desc">鲜芒果 + 西柚粒 + 椰奶</div>
+            <div class="price">¥18 <small>/ 中杯</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="assets/1551024506-0bccd828d307.jpg" alt="草莓芝士奶盖" /></div>
+          <div class="body">
+            <h3>草莓芝士奶盖</h3>
+            <div class="desc">现打草莓 + 咸香芝士奶盖</div>
+            <div class="price">¥20 <small>/ 中杯</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="assets/1544787219-7f47ccb76574.jpg" alt="手打柠檬茶" /></div>
+          <div class="body">
+            <h3>手打柠檬茶</h3>
+            <div class="desc">整颗香水柠檬现锤现打</div>
+            <div class="price">¥15 <small>/ 中杯</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="assets/1560023907-5f339617ea30.jpg" alt="生椰拿铁奶茶" /></div>
+          <div class="body">
+            <h3>生椰拿铁奶茶</h3>
+            <div class="desc">椰乳 + 茶底，丝滑醇厚</div>
+            <div class="price">¥17 <small>/ 中杯</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色 -->
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>为什么选我们</h2>
+        <p>认真做每一杯，从原料开始</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">🍃</div>
+          <h3>当日鲜茶底</h3>
+          <p>每天现煮茶汤，绝不用隔夜茶</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🥛</div>
+          <h3>新鲜牛乳</h3>
+          <p>拒绝植脂末，只用真牛奶</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🍬</div>
+          <h3>甜度自由选</h3>
+          <p>全糖 / 七分 / 半糖 / 三分 / 无糖</p>
+        </div>
+        <div class="feature">
+          <div class="ico">📦</div>
+          <h3>外卖同城送</h3>
+          <p>满 30 元免费配送，保温送到家</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="photo"><img src="assets/1576092768241-dec231879fc3.jpg" alt="制作奶茶" /></div>
+      <div>
+        <h2>关于茶颜茶语</h2>
+        <p>我们是一家开在社区里的小店，2021 年开张。老板坚持「奶茶不该只有甜味」，于是从挑茶叶、煮茶汤到调配比例，都自己来。</p>
+        <p>店里所有饮品都可以调整甜度和冰量，欢迎到店坐坐，也欢迎点外卖。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 门店信息 -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>门店信息</h2>
+        <p>欢迎到店或叫外卖</p>
+      </div>
+      <p style="font-size: 18px; color: var(--brown-dark);">📍 地址：XX市XX区XX路 88 号（示例地址）</p>
+      <div class="info">
+        <p>🕐 营业时间：每天 10:00 – 22:00</p>
+        <p>📞 电话：138-0000-0000（示例）</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 茶颜茶语 · 手作奶茶　|　本页面为练手示例</div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
